@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>ARISE // Shadow Monarch Media Vault</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --theme-primary: #fbbf24;
+            --theme-secondary: #f59e0b;
+            --theme-glow: rgba(251, 191, 36, 0.42);
+            --theme-soft: rgba(251, 191, 36, 0.13);
+            --theme-border: rgba(251, 191, 36, 0.55);
+            --theme-text-on-fill: #05070e;
+            --bg-dark: #03050a;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .font-arise { font-family: 'Orbitron', sans-serif; }
+        .theme-transition { transition: color 1.4s ease, border-color 1.4s ease, background-color 1.4s ease, box-shadow 1.4s ease; }
+        .theme-text { color: var(--theme-primary); transition: color 1.4s ease; }
+        .theme-text-secondary { color: var(--theme-secondary); transition: color 1.4s ease; }
+        .theme-border { border-color: var(--theme-border); transition: border-color 1.4s ease, box-shadow 1.4s ease; }
+        .theme-dot { background-color: var(--theme-primary); box-shadow: 0 0 12px var(--theme-primary), 0 0 24px var(--theme-glow); transition: background-color 1.4s ease, box-shadow 1.4s ease; }
+        .theme-badge { background-color: var(--theme-soft); border-color: var(--theme-border); color: var(--theme-primary); transition: color 1.4s ease, border-color 1.4s ease, background-color 1.4s ease; }
+        .theme-hero-panel { border-color: var(--theme-border); box-shadow: 0 0 55px var(--theme-glow); transition: border-color 1.4s ease, box-shadow 1.4s ease; }
+        .theme-tab-active { border-color: var(--theme-primary) !important; background-color: var(--theme-soft) !important; box-shadow: 0 0 22px var(--theme-glow) !important; }
+
+        .theme-card {
+            background: rgba(7, 11, 22, 0.86);
+            backdrop-filter: blur(12px);
+            border-color: rgba(51, 65, 85, 0.85);
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .theme-card:hover { border-color: var(--theme-primary); box-shadow: 0 0 32px var(--theme-glow); }
+
+        .theme-download-btn {
+            background-color: var(--theme-soft);
+            border-top-color: var(--theme-border);
+            color: var(--theme-primary);
+            transition: color 0.25s ease, background-color 0.25s ease, border-color 1.4s ease;
+        }
+        .theme-download-btn:hover { background-color: var(--theme-primary); color: var(--theme-text-on-fill); }
+
+        .arise-title-glow {
+            background: linear-gradient(180deg, #ffffff 0%, var(--theme-secondary) 55%, var(--theme-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 22px var(--theme-glow)) drop-shadow(0 0 45px var(--theme-glow));
+            transition: filter 1.4s ease, opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .cyber-panel { background: rgba(6, 10, 20, 0.82); backdrop-filter: blur(12px); }
+        .scanlines { background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.24) 50%); background-size: 100% 4px; }
+
+        @keyframes knightFloat { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-14px) scale(1.012); } }
+        @keyframes plumeSway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3.2deg); } }
+        @keyframes capeBillow { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.035); } }
+        @keyframes auraPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+        .knight-float { animation: knightFloat 6.5s ease-in-out infinite; transform-origin: center; }
+        .plume-sway { animation: plumeSway 4.8s ease-in-out infinite; transform-origin: 400px 108px; }
+        .cape-billow { animation: capeBillow 5.6s ease-in-out infinite; transform-origin: 400px 260px; }
+        .knight-energy-pulse { animation: auraPulse 3.4s ease-in-out infinite; }
+        #shadow-knight-parallax { transition: transform 0.25s ease-out; will-change: transform; }
+    </style>
+</head>
+<body class="relative selection:bg-amber-400 selection:text-black">
+
+    <!-- BACKGROUND LAYER: SHADOW KNIGHT + PARTICLES -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#03050a]">
+        <div class="absolute inset-0 transition-all duration-[1400ms]" style="background: radial-gradient(circle at 50% 32%, var(--theme-soft) 0%, rgba(15, 10, 34, 0.55) 45%, rgba(3, 5, 10, 0.98) 88%);"></div>
+        <div id="shadow-knight-parallax" class="absolute inset-0 flex items-center justify-center opacity-60 sm:opacity-70">
+            <svg viewBox="0 0 800 900" class="w-[130vw] sm:w-[95vw] md:w-[75vw] max-w-[820px] h-auto max-h-[96vh]" aria-hidden="true">
+                <defs>
+                    <linearGradient id="armorDark" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1f1b38"/><stop offset="45%" stop-color="#0d0b1a"/><stop offset="100%" stop-color="#05040a"/></linearGradient>
+                    <linearGradient id="plumeGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e11d48"/><stop offset="45%" stop-color="#9333ea"/><stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.1"/></linearGradient>
+                    <linearGradient id="capeGrad" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#140e29" stop-opacity="0.95"/><stop offset="100%" stop-color="#020308" stop-opacity="0"/></linearGradient>
+                    <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1e1b33"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+                </defs>
+                <g class="knight-float">
+                    <circle cx="400" cy="240" r="195" fill="none" stroke="var(--theme-primary)" stroke-width="1.5" stroke-dasharray="14 10" opacity="0.28" class="knight-energy-pulse"/>
+                    <g class="cape-billow"><path d="M270 250 Q175 430 120 790 L225 740 L265 835 L360 770 L400 860 L455 775 L545 830 L580 735 L680 795 Q625 430 530 250 Z" fill="url(#capeGrad)" stroke="#3b0764" stroke-width="1.2" opacity="0.9"/></g>
+                    <g class="plume-sway"><path d="M400 105 C475 75, 585 115, 650 225 C690 295, 665 390, 610 445 C635 360, 625 275, 560 210 C515 165, 455 155, 405 148 Z" fill="url(#plumeGrad)" opacity="0.92"/></g>
+                    <polygon points="400,295 424,335 416,805 400,865 384,805 376,335" fill="url(#bladeGrad)" stroke="#64748b" stroke-width="1.2"/>
+                    <line x1="400" y1="345" x2="400" y2="825" stroke="var(--theme-primary)" stroke-width="2.5" class="knight-energy-pulse"/>
+                    <path d="M220 278 C240 220, 305 210, 345 235 L335 315 C280 320, 232 310, 200 295 Z" fill="url(#armorDark)" stroke="#6d28d9" stroke-width="1.8"/>
+                    <path d="M580 278 C560 220, 495 210, 455 235 L465 315 C520 320, 568 310, 600 295 Z" fill="url(#armorDark)" stroke="#6d28d9" stroke-width="1.8"/>
+                    <path d="M325 238 L475 238 L495 360 L452 465 L400 495 L348 465 L305 360 Z" fill="url(#armorDark)" stroke="#4c1d95" stroke-width="1.8"/>
+                    <path d="M352 152 C354 112, 446 112, 448 152 L456 218 L430 258 L400 272 L370 258 L344 218 Z" fill="url(#armorDark)" stroke="#7c3aed" stroke-width="2"/>
+                    <polygon points="368,195 391,201 384,208 369,202" fill="var(--theme-primary)" class="knight-energy-pulse"/>
+                    <polygon points="432,195 409,201 416,208 431,202" fill="var(--theme-primary)" class="knight-energy-pulse"/>
+                </g>
+            </svg>
+        </div>
+        <canvas id="shadow-canvas" class="absolute inset-0 w-full h-full"></canvas>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(3,5,10,0.18)_0%,rgba(3,5,10,0.72)_72%,rgba(2,4,10,0.94)_100%)]"></div>
+        <div class="scanlines absolute inset-0 opacity-30"></div>
+    </div>
+
+    <!-- EXPANDED BOOT TERMINAL OVERLAY -->
+    <div id="hack-terminal-overlay" class="hidden fixed inset-0 z-50 bg-black/88 backdrop-blur-md items-center justify-center p-4 sm:p-6">
+        <div class="theme-border w-full max-w-2xl bg-[#040812] border-2 rounded-2xl p-6 sm:p-8 space-y-4 shadow-[0_0_65px_var(--theme-glow)]">
+            <div class="flex items-center justify-between border-b border-slate-700/70 pb-3 text-xs sm:text-sm">
+                <div class="flex items-center gap-2.5">
+                    <span class="theme-dot inline-block w-2.5 h-2.5 rounded-full animate-pulse"></span>
+                    <span id="terminal-header-cmd" class="theme-text font-extrabold tracking-wider">root@arise-os:~# exec_payload</span>
+                </div>
+                <span class="theme-badge px-2.5 py-1 rounded border text-[11px] font-bold animate-pulse">BOOT_SEQUENCE</span>
+            </div>
+            <div id="terminal-log-body" class="theme-text text-xs sm:text-base space-y-2 min-h-[210px] sm:min-h-[240px] font-mono leading-relaxed"></div>
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                <span id="terminal-theme-label" class="theme-text-secondary font-bold uppercase">THEME // ACTIVE</span>
+                <span id="terminal-progress-label" class="font-bold">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+                <div id="terminal-progress-bar" class="h-full transition-all duration-150" style="width: 0%; background: var(--theme-primary);"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-5">
+
+        <!-- TOP BAR -->
+        <header class="cyber-panel theme-border border rounded-2xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between text-[11px] sm:text-xs">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span class="theme-dot inline-block w-2.5 h-2.5 rounded-full animate-pulse"></span>
+                <span class="theme-text font-extrabold tracking-wider">KODACHI-NET // TOR-ROUTED</span>
+                <span class="hidden lg:inline text-slate-500">|</span>
+                <span class="hidden lg:inline text-slate-300">IP: MASKED [SHADOW_NODE]</span>
+            </div>
+            <span id="live-clock" class="theme-text-secondary font-semibold">UTC ONLINE</span>
+        </header>
+
+        <!-- SERIES EPISODES PAGE -->
+        <section id="series-episodes-page" class="hidden flex-col gap-6">
+            <div class="cyber-panel theme-border border rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 theme-text font-extrabold text-xs sm:text-sm tracking-widest uppercase truncate">
+                    <i class="fa-solid fa-tv theme-text-secondary"></i>
+                    <span id="episodes-page-header-title" class="truncate">SERIES // EPISODE DIRECTORY</span>
+                </div>
+                <button id="back-to-series-btn" type="button" class="theme-badge px-3.5 py-1.5 rounded-xl border text-xs font-extrabold uppercase cursor-pointer">
+                    <i class="fa-solid fa-arrow-left mr-1"></i>BACK TO SERIES
+                </button>
+            </div>
+            <div id="episodes-series-banner" class="theme-card border rounded-2xl overflow-hidden"></div>
+            <div id="episodes-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- MAIN PORTAL -->
+        <div id="public-portal-container" class="flex flex-col gap-5">
+
+            <!-- HERO -->
+            <section class="cyber-panel theme-hero-panel relative overflow-hidden rounded-3xl border-2 py-10 sm:py-14 px-4 text-center flex flex-col items-center justify-center">
+                <canvas id="dragon-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+                <button id="replay-dragon-btn" type="button" class="theme-badge absolute top-3 right-3 z-30 px-2.5 py-1 rounded-lg border text-[10px] font-bold uppercase cursor-pointer">
+                    <i class="fa-solid fa-dragon mr-1"></i>REPLAY
+                </button>
+                <div class="relative z-10 space-y-2.5">
+                    <div class="theme-badge inline-block px-3 py-1 rounded-full border text-[10px] sm:text-xs font-bold tracking-[0.28em] uppercase">[ SYSTEM COMMAND // SHADOW MONARCH ]</div>
+                    <h1 id="arise-hero-title" class="font-arise arise-title-glow text-5xl sm:text-7xl md:text-8xl font-black tracking-[0.18em] uppercase select-none">ARISE</h1>
+                    <p class="theme-text-secondary text-xs sm:text-sm font-extrabold tracking-[0.3em] uppercase">DEVELOPED BY PDRS</p>
+                </div>
+            </section>
+
+            <!-- TABS -->
+            <nav class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                <button id="tab-movies" type="button" data-tab="movies" data-cmd="MOUNT_MOVIES_VAULT" class="nav-tab-btn cyber-panel theme-transition border border-slate-700/70 rounded-2xl p-3 sm:p-4 text-center cursor-pointer">
+                    <span class="text-xs sm:text-base font-extrabold text-white uppercase flex items-center justify-center gap-1.5"><i class="fa-solid fa-film theme-text"></i>Movies</span>
+                    <span id="status-movies" class="text-[10px] font-bold theme-text">[ACTIVE]</span>
+                </button>
+                <button id="tab-series" type="button" data-tab="series" data-cmd="MOUNT_SERIES_VAULT" class="nav-tab-btn cyber-panel theme-transition border border-slate-700/70 rounded-2xl p-3 sm:p-4 text-center cursor-pointer">
+                    <span class="text-xs sm:text-base font-extrabold text-white uppercase flex items-center justify-center gap-1.5"><i class="fa-solid fa-tv theme-text-secondary"></i>Series</span>
+                    <span id="status-series" class="text-[10px] font-bold text-slate-400">[STANDBY]</span>
+                </button>
+                <button id="tab-apk" type="button" data-tab="apk" data-cmd="MOUNT_APK_PACKAGES" class="nav-tab-btn cyber-panel theme-transition border border-slate-700/70 rounded-2xl p-3 sm:p-4 text-center cursor-pointer">
+                    <span class="text-xs sm:text-base font-extrabold text-white uppercase flex items-center justify-center gap-1.5"><i class="fa-brands fa-android theme-text"></i>APK Download</span>
+                    <span id="status-apk" class="text-[10px] font-bold text-slate-400">[STANDBY]</span>
+                </button>
+            </nav>
+
+            <!-- TAGLINE -->
+            <div class="cyber-panel theme-border rounded-2xl px-4 py-3 border flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-bold theme-text uppercase">
+                    <i id="tagline-icon" class="fa-solid fa-film theme-text-secondary"></i>
+                    <span id="tagline-text">MOVIES ERA</span>
+                </div>
+                <span id="section-count-badge" class="theme-badge px-2.5 py-0.5 rounded-lg border text-[10px] sm:text-xs font-bold">4 NODES</span>
+            </div>
+
+            <main id="sections-wrapper">
+                <!-- ==================== MOVIES (4 SLOTS) ==================== -->
+                <section id="page-movies" class="page-section">
+                    <div class="flex flex-col gap-6">
+
+                        <!-- MOVIE 1 -->
+                        <article class="theme-card border rounded-2xl overflow-hidden flex flex-col">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="w-full md:w-80 lg:w-96 aspect-video bg-[#04070f] relative shrink-0 border-b md:border-b-0 md:border-r border-slate-800 overflow-hidden">
+                                    <img src="image/mage1.jpg" alt="spiderman brand newday" class="vault-poster w-full h-full object-cover" data-fallback="https://placehold.co/640x360/050914/fbbf24?text=MOV-01">
+                                    <span class="theme-badge absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold bg-black/85 border rounded">[MOV-01]</span>
+                                </div>
+                                <div class="p-4 sm:p-6 flex flex-col justify-center flex-grow space-y-2.5">
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">Spiderman Brand Newday</h3>
+                                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-6 text-xs sm:text-sm pt-1">
+                                        <p class="text-slate-300"><span class="theme-text font-bold">GENRE:</span> sifi</p>
+                                        <p class="text-slate-300"><span class="theme-text-secondary font-bold">QUALITY:</span> 720P</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="https://new12.gdflix.io/file/kbpzV49JNOwE392" target="_blank" rel="noopener noreferrer" class="vault-download theme-download-btn w-full py-3.5 px-6 border-t font-extrabold text-sm sm:text-base tracking-[0.22em] uppercase flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-download"></i><span>DOWNLOAD</span>
+                            </a>
+                        </article>
+
+                        <!-- MOVIE 2 -->
+                        <article class="theme-card border rounded-2xl overflow-hidden flex flex-col">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="w-full md:w-80 lg:w-96 aspect-video bg-[#04070f] relative shrink-0 border-b md:border-b-0 md:border-r border-slate-800 overflow-hidden">
+                                    <img src="image/images.jpg" alt="MARCO" class="vault-poster w-full h-full object-cover" data-fallback="https://placehold.co/640x360/050914/fbbf24?text=MOV-02">
+                                    <span class="theme-badge absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold bg-black/85 border rounded">[MOV-02]</span>
+                                </div>
+                                <div class="p-4 sm:p-6 flex flex-col justify-center flex-grow space-y-2.5">
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">MARCO</h3>
+                                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-6 text-xs sm:text-sm pt-1">
+                                        <p class="text-slate-300"><span class="theme-text font-bold">GENRE:</span> thiller</p>
+                                        <p class="text-slate-300"><span class="theme-text-secondary font-bold">QUALITY:</span> 1080p</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="https://new12.gdflix.io/file/DsIg0Coq1L" target="_blank" rel="noopener noreferrer" class="vault-download theme-download-btn w-full py-3.5 px-6 border-t font-extrabold text-sm sm:text-base tracking-[0.22em] uppercase flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-download"></i><span>DOWNLOAD</span>
+                            </a>
+                        </article>
+
+                        <!-- MOVIE 3 -->
+                        <article class="theme-card border rounded-2xl overflow-hidden flex flex-col">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="w-full md:w-80 lg:w-96 aspect-video bg-[#04070f] relative shrink-0 border-b md:border-b-0 md:border-r border-slate-800 overflow-hidden">
+                                    <img src="image/images2.jpg" alt="Avengers:Doomaday" class="vault-poster w-full h-full object-cover" data-fallback="https://placehold.co/640x360/050914/fbbf24?text=MOV-03">
+                                    <span class="theme-badge absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold bg-black/85 border rounded">[MOV-03]</span>
+                                </div>
+                                <div class="p-4 sm:p-6 flex flex-col justify-center flex-grow space-y-2.5">
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">Avengers:Doomaday</h3>
+                                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-6 text-xs sm:text-sm pt-1">
+                                        <p class="text-slate-300"><span class="theme-text font-bold">GENRE:</span> sifi</p>
+                                        <p class="text-slate-300"><span class="theme-text-secondary font-bold">QUALITY:</span> 1080p</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="https://new12.gdflix.io/file/aHOyiSKixeif3tm" target="_blank" rel="noopener noreferrer" class="vault-download theme-download-btn w-full py-3.5 px-6 border-t font-extrabold text-sm sm:text-base tracking-[0.22em] uppercase flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-download"></i><span>DOWNLOAD</span>
+                            </a>
+                        </article>
+
+                        <!-- MOVIE 4 -->
+                        <article class="theme-card border rounded-2xl overflow-hidden flex flex-col">
+                            <div class="flex flex-col md:flex-row">
+                                <div class="w-full md:w-80 lg:w-96 aspect-video bg-[#04070f] relative shrink-0 border-b md:border-b-0 md:border-r border-slate-800 overflow-hidden">
+                                    <img src="image/n6EQ4QmlOPIq6zE5cc3IXm9Y4Zl.jpg" alt="Obsession" class="vault-poster w-full h-full object-cover" data-fallback="https://placehold.co/640x360/050914/fbbf24?text=MOV-04">
+                                    <span class="theme-badge absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold bg-black/85 border rounded">[MOV-04]</span>
+                                </div>
+                                <div class="p-4 sm:p-6 flex flex-col justify-center flex-grow space-y-2.5">
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">Obsession</h3>
+                                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-6 text-xs sm:text-sm pt-1">
+                                        <p class="text-slate-300"><span class="theme-text font-bold">GENRE:</span> Unknown</p>
+                                        <p class="text-slate-300"><span class="theme-text-secondary font-bold">QUALITY:</span> 720p</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="https://transfer.it/t/PUMJ7HgXQbLD" target="_blank" rel="noopener noreferrer" class="vault-download theme-download-btn w-full py-3.5 px-6 border-t font-extrabold text-sm sm:text-base tracking-[0.22em] uppercase flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-download"></i><span>DOWNLOAD</span>
+                            </a>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- ==================== SERIES (4 SLOTS) ==================== -->
+                <section id="page-series" class="page-section hidden">
+                    <div class="flex flex-col gap-6">
+
+                        <!-- SERIES 1 -->
+                        <article class="theme-card border rounded-2xl overflow-hidden flex flex-col" data-badge="[SER-01]" data-title="Stranger things SO1" data-genre="sifi" data-quality="1080p" data-poster="image/im3ges.jpg"
+                                 data-episodes='[{"title":"Episode 1","url":"https://pixeldrain.dev/u/TxkdE8uz"},{"title":"Episode 2","url":"https://pixeldrain.dev/u/XqKeaHB7"},{"title":"Episode 3","url":"https://pixeldrain.dev/u/nx8ju1rb"},{"title":"Episode 4","url":"https://pixeldrain.dev/u/yExgjCdN"},{"title":"Episode 5","url":"https://pixeldrain.dev/u/7caZCKWo"},{"title":"Episode 6","url":"https://pixeldrain.dev/u/mGNMbo5z"},{"title":"Episode 7","url":"https://pixeldrain.dev/u/4viLwFgr"},{"title":"Episode 8","url":"https://pixeldrain.dev/u/QmFSV8Nc"}]'>
+                            <div class="flex flex-col md:flex-row">
+                                <div class="w-full md:w-80 lg:w-96 aspect-video bg-[#04070f] relative shrink-0 border-b md:border-b-0 md:border-r border-slate-800 overflow-hidden">
+                                    <img src="image/im3ges.jpg" alt="Stranger things SO1" class="vault-poster w-full h-full object-cover" data-fallback="https://placehold.co/640x360/0b0718/a78bfa?text=SER-01">
+                                    <span class="theme-badge absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold bg-black/85 border rounded">[SER-01]</span>
+                                </div>
+                                <div class="p-4 sm:p-6 flex flex-col justify-center flex-grow space-y-2.5">
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">Stranger things SO1</h3>
+                                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-6 text-xs sm:text-sm pt-1">
+                                        <p class="text-slate-300"><span class="theme-text font-bold">GENRE:</span> SIFI</p>
+                                        <p class="text-slate-300"><span class="theme-text-secondary font-bold">QUALITY:</span> 1080p</p>
+                                    </div>
+                                    <span class="theme-badge inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full border text-[11px] font-bold"><i class="fa-solid fa-layer-group"></i>8 EPISODES AVAILABLE</span>
+                                </div>
+                            </div>
+                            <button type="button" class="series-open-btn theme-download-btn w-full py-3.5 px-6 border-t font-extrabold text-sm sm:text-base tracking-[0.22em] uppercase flex items-center justify-center gap-3 cursor-pointer">
+                                <i class="fa-solid fa-download"></i><span>DOWNLOAD</span>
+                            </button>
+                        </article>
+
+                        <!-- SERIES 2 -->
+                        <article class="theme-card border rounded-2xl overflow-hidden flex flex-col" data-badge="[SER-02]" data-title="Stranger things SO2" data-genre="sifi" data-quality="1080p" data-poster="image/imag4es.jpg"
+                                 data-episodes='[{"title":"Episode 1","url":"#"},{"title":"Episode 2","url":"#"},{"title":"Episode 3","url":"#"},{"title":"Episode 4","url":"#"},{"title":"Episode 5","url":"#"},{"title":"Episode 6","url":"#"},{"title":"Episode 7","url":"#"},{"title":"Episode 8","url":"#"}]'>
+                            <div class="flex flex-col md:flex-row">
+                                <div class="w-full md:w-80 lg:w-96 aspect-video bg-[#04070f] relative shrink-0 border-b md:border-b-0 md:border-r border-slate-800 overflow-hidden">
+                                    <img src="image/imag4es.jpg" alt="Stranger things SO2" class="vault-poster w-full h-full object-cover" data-fallback="https://placehold.co/640x360/0b0718/a78bfa?text=SER-02">
+                                    <span class="theme-badge absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold bg-black/85 border rounded">[SER-02]</span>
+                                </div>
+                                <div class="p-4 sm:p-6 flex flex-col justify-center flex-grow space-y-2.5">
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">Stranger things SO2</h3>
+                                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-6 text-xs sm:text-sm pt-1">
+                                        <p class="text-slate-300"><span class="theme-text font-bold">GENRE:</span> sifi</p>
+                                        <p class="text-slate-300"><span class="theme-text-secondary font-bold">QUALITY:</span> 1080p</p>
+                                    </div>
+                                    <span class="theme-badge inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full border text-[11px] font-bold"><i class="fa-solid fa-layer-group"></i>8 EPISODES AVAILABLE</span>
+                                </div>
+                            </div>
+                            <button type="button" class="series-open-btn theme-download-btn w-full py-3.5 px-6 border-t font-extrabold text-sm sm:text-base tracking-[0.22em] uppercase flex items-center justify-center gap-3 cursor-pointer">
+                                <i class="fa-solid fa-download"></i><span>DOWNLOAD</span>
+                            </button>
+                        </article>
+
+                        <!-- SERIES 3: MONEY HEIST SO1 (13 EPISODES) -->
+                        <article class="theme-card border rounded-2xl overflow-hidden flex flex-col" data-badge="[SER-03]" data-title="money heist SO1" data-genre="sifi" data-quality="1080p" data-poster="image/Untitled.jpg"
+                                 data-episodes='[{"title":"Episode 1","url":"https://transfer.it/t/AowrvChRkT4b"},{"title":"Episode 2","url":"#"},{"title":"Episode 3","url":"#"},{"title":"Episode 4","url":"#"},{"title":"Episode 5","url":"#"},{"title":"Episode 6","url":"#"},{"title":"Episode 7","url":"#"},{"title":"Episode 8","url":"#"},{"title":"Episode 9","url":"#"},{"title":"Episode 10","url":"#"},{"title":"Episode 11","url":"#"},{"title":"Episode 12","url":"#"},{"title":"Episode 13","url":"#"}]'>
+                            <div class="flex flex-col md:flex-row">
+                                <div class="w-full md:w-80 lg:w-96 aspect-video bg-[#04070f] relative shrink-0 border-b md:border-b-0 md:border-r border-slate-800 overflow-hidden">
+                                    <img src="image/Untitled.jpg" alt="money heist SO1" class="vault-poster w-full h-full object-cover" data-fallback="https://placehold.co/640x360/0b0718/a78bfa?text=SER-03">
+                                    <span class="theme-badge absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold bg-black/85 border rounded">[SER-03]</span>
+                                </div>
+                                <div class="p-4 sm:p-6 flex flex-col justify-center flex-grow space-y-2.5">
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">money heist SO1</h3>
+                                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-6 text-xs sm:text-sm pt-1">
+                                        <p class="text-slate-300"><span class="theme-text font-bold">GENRE:</span> sifi</p>
+                                        <p class="text-slate-300"><span class="theme-text-secondary font-bold">QUALITY:</span> 1080p</p>
+                                    </div>
+                                    <span class="theme-badge inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full border text-[11px] font-bold"><i class="fa-solid fa-layer-group"></i>13 EPISODES AVAILABLE</span>
+                                </div>
+                            </div>
+                            <button type="button" class="series-open-btn theme-download-btn w-full py-3.5 px-6 border-t font-extrabold text-sm sm:text-base tracking-[0.22em] uppercase flex items-center justify-center gap-3 cursor-pointer">
+                                <i class="fa-solid fa-download"></i><span>DOWNLOAD</span>
+                            </button>
+                        </article>
+
+                        <!-- SERIES 4: MONEY HEIST SO2 (9 EPISODES) -->
+                        <article class="theme-card border rounded-2xl overflow-hidden flex flex-col" data-badge="[SER-04]" data-title="money heist SO2" data-genre="sifi" data-quality="1080p" data-poster="image/345.jpg"
+                                 data-episodes='[{"title":"Episode 1","url":"#"},{"title":"Episode 2","url":"#"},{"title":"Episode 3","url":"#"},{"title":"Episode 4","url":"#"},{"title":"Episode 5","url":"#"},{"title":"Episode 6","url":"#"},{"title":"Episode 7","url":"#"},{"title":"Episode 8","url":"#"},{"title":"Episode 9","url":"#"}]'>
+                            <div class="flex flex-col md:flex-row">
+                                <div class="w-full md:w-80 lg:w-96 aspect-video bg-[#04070f] relative shrink-0 border-b md:border-b-0 md:border-r border-slate-800 overflow-hidden">
+                                    <img src="image/345.jpg" alt="money heist SO2" class="vault-poster w-full h-full object-cover" data-fallback="https://placehold.co/640x360/0b0718/a78bfa?text=SER-04">
+                                    <span class="theme-badge absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-bold bg-black/85 border rounded">[SER-04]</span>
+                                </div>
+                                <div class="p-4 sm:p-6 flex flex-col justify-center flex-grow space-y-2.5">
+                                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">money heist SO2</h3>
+                                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-6 text-xs sm:text-sm pt-1">
+                                        <p class="text-slate-300"><span class="theme-text font-bold">GENRE:</span> sifi</p>
+                                        <p class="text-slate-300"><span class="theme-text-secondary font-bold">QUALITY:</span> 1080p</p>
+                                    </div>
+                                    <span class="theme-badge inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full border text-[11px] font-bold"><i class="fa-solid fa-layer-group"></i>9 EPISODES AVAILABLE</span>
+                                </div>
+                            </div>
+                            <button type="button" class="series-open-btn theme-download-btn w-full py-3.5 px-6 border-t font-extrabold text-sm sm:text-base tracking-[0.22em] uppercase flex items-center justify-center gap-3 cursor-pointer">
+                                <i class="fa-solid fa-download"></i><span>DOWNLOAD</span>
+                            </button>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- ==================== APK (4 SLOTS) ==================== -->
+                <section id="page-apk" class="page-section hidden">
+                    <div class="flex flex-col gap-6">
+                        <article class="theme-card theme-border border-2 rounded-3xl overflow-hidden flex flex-col">
+                            <div class="p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
+                                <div class="theme-badge w-20 h-20 rounded-3xl border-2 flex items-center justify-center shrink-0 overflow-hidden bg-[#04070f]">
+                                    <img src="image/jpeg-optimizer_icon(2).png" alt="Arise Official App" class="vault-logo w-full h-full object-cover">
+                                </div>
+                                <div class="text-center md:text-left flex-grow space-y-2">
+                                    <div class="theme-badge inline-block px-3 py-0.5 rounded-full border text-xs font-bold uppercase">[APK-01] OFFICIAL RELEASE</div>
+                                    <h3 class="text-2xl sm:text-3xl font-black text-white">Arise Official App</h3>
+                                    <p class="text-slate-300 text-xs sm:text-sm">Official Android client for ARISE Shadow Monarch network.</p>
+                                </div>
+                            </div>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="vault-download theme-download-btn w-full py-4 px-6 border-t font-extrabold text-sm sm:text-base uppercase flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-download"></i><span>DOWNLOAD APK</span>
+                            </a>
+                        </article>
+
+                        <article class="theme-card border rounded-3xl overflow-hidden flex flex-col">
+                            <div class="p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
+                                <div class="w-20 h-20 rounded-3xl bg-slate-900 border-2 border-slate-700 flex items-center justify-center shrink-0 overflow-hidden">
+                                    <img src="image/Screenshot 2026-12-29 213553.png" alt="Pikashow app" class="vault-logo w-full h-full object-cover">
+                                </div>
+                                <div class="text-center md:text-left flex-grow space-y-2">
+                                    <div class="theme-badge inline-block px-3 py-0.5 rounded-full border text-xs font-bold uppercase">[APK-02] CUSTOM PACKAGE</div>
+                                    <h3 class="text-2xl sm:text-3xl font-black text-white">Pikashow app</h3>
+                                    <p class="text-slate-300 text-xs sm:text-sm">Edit logo src, title, and download href directly in HTML.</p>
+                                </div>
+                            </div>
+                            <a href="https://pikashowreal.in/" target="_blank" rel="noopener noreferrer" class="vault-download theme-download-btn w-full py-4 px-6 border-t font-extrabold text-sm sm:text-base uppercase flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-download"></i><span>DOWNLOAD APK</span>
+                            </a>
+                        </article>
+
+                        <article class="theme-card border rounded-3xl overflow-hidden flex flex-col">
+                            <div class="p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
+                                <div class="w-20 h-20 rounded-3xl bg-slate-900 border-2 border-slate-700 flex items-center justify-center shrink-0 overflow-hidden">
+                                    <img src="image/Screenshot 2026-12-29 215140.png" alt="Castle App" class="vault-logo w-full h-full object-cover">
+                                </div>
+                                <div class="text-center md:text-left flex-grow space-y-2">
+                                    <div class="theme-badge inline-block px-3 py-0.5 rounded-full border text-xs font-bold uppercase">[APK-03] CUSTOM PACKAGE</div>
+                                    <h3 class="text-2xl sm:text-3xl font-black text-white">Castle App</h3>
+                                    <p class="text-slate-300 text-xs sm:text-sm">Edit logo src, title, and download href directly in HTML.</p>
+                                </div>
+                            </div>
+                            <a href="https://castlesapp.co.in/" target="_blank" rel="noopener noreferrer" class="vault-download theme-download-btn w-full py-4 px-6 border-t font-extrabold text-sm sm:text-base uppercase flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-download"></i><span>DOWNLOAD APK</span>
+                            </a>
+                        </article>
+
+                        <article class="theme-card border rounded-3xl overflow-hidden flex flex-col">
+                            <div class="p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
+                                <div class="w-20 h-20 rounded-3xl bg-slate-900 border-2 border-slate-700 flex items-center justify-center shrink-0 overflow-hidden">
+                                    <img src="image/Screenshot 2026-12-30 164440.png" alt="vagamovies 2.0" class="vault-logo w-full h-full object-cover">
+                                </div>
+                                <div class="text-center md:text-left flex-grow space-y-2">
+                                    <div class="theme-badge inline-block px-3 py-0.5 rounded-full border text-xs font-bold uppercase">[APK-04] CUSTOM PACKAGE</div>
+                                    <h3 class="text-2xl sm:text-3xl font-black text-white">vagamovies 2.0</h3>
+                                    <p class="text-slate-300 text-xs sm:text-sm">Edit logo src, title, and download href directly in HTML.</p>
+                                </div>
+                            </div>
+                            <a href="https://vegamovies-apk.com/#download" target="_blank" rel="noopener noreferrer" class="vault-download theme-download-btn w-full py-4 px-6 border-t font-extrabold text-sm sm:text-base uppercase flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-download"></i><span>DOWNLOAD APK</span>
+                            </a>
+                        </article>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <footer class="cyber-panel theme-border border rounded-2xl p-4 sm:p-5 text-center text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span class="font-bold theme-text tracking-widest uppercase">&gt;_ ARISE // SHADOW MONARCH NETWORK</span>
+            <span>ENCRYPTED SESSION &bull; ALL RIGHTS RESERVED</span>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const THEMES = [
+                { name: 'Golden Monarch', primary: '#fbbf24', secondary: '#f59e0b', glow: 'rgba(251,191,36,0.42)', soft: 'rgba(251,191,36,0.13)', border: 'rgba(251,191,36,0.55)', onFill: '#05070e', pA: 'rgba(251,191,36,0.62)', pB: 'rgba(245,158,11,0.45)' },
+                { name: 'Radiant White', primary: '#f8fafc', secondary: '#cbd5e1', glow: 'rgba(248,250,252,0.35)', soft: 'rgba(248,250,252,0.12)', border: 'rgba(226,232,240,0.55)', onFill: '#03050a', pA: 'rgba(248,250,252,0.65)', pB: 'rgba(203,213,225,0.42)' },
+                { name: 'Obsidian Silver', primary: '#94a3b8', secondary: '#cbd5e1', glow: 'rgba(148,163,184,0.34)', soft: 'rgba(148,163,184,0.14)', border: 'rgba(148,163,184,0.52)', onFill: '#03050a', pA: 'rgba(203,213,225,0.55)', pB: 'rgba(148,163,184,0.38)' },
+                { name: 'Neon Green', primary: '#00ff41', secondary: '#10b981', glow: 'rgba(0,255,65,0.38)', soft: 'rgba(0,255,65,0.12)', border: 'rgba(0,255,65,0.55)', onFill: '#03050a', pA: 'rgba(0,255,65,0.58)', pB: 'rgba(16,185,129,0.42)' },
+                { name: 'Shadow Violet', primary: '#8b5cf6', secondary: '#c4b5fd', glow: 'rgba(139,92,246,0.44)', soft: 'rgba(139,92,246,0.15)', border: 'rgba(139,92,246,0.58)', onFill: '#05040c', pA: 'rgba(167,139,250,0.62)', pB: 'rgba(196,181,253,0.45)' },
+                { name: 'Electric Cyan', primary: '#00f3ff', secondary: '#38bdf8', glow: 'rgba(0,243,255,0.40)', soft: 'rgba(0,243,255,0.12)', border: 'rgba(0,243,255,0.55)', onFill: '#03050a', pA: 'rgba(0,243,255,0.60)', pB: 'rgba(56,189,248,0.45)' },
+                { name: 'Crimson Shadow', primary: '#f43f5e', secondary: '#fb7185', glow: 'rgba(244,63,94,0.42)', soft: 'rgba(244,63,94,0.14)', border: 'rgba(244,63,94,0.58)', onFill: '#090306', pA: 'rgba(251,113,133,0.62)', pB: 'rgba(225,29,72,0.45)' },
+                { name: 'Royal Cobalt', primary: '#3b82f6', secondary: '#93c5fd', glow: 'rgba(59,130,246,0.42)', soft: 'rgba(59,130,246,0.14)', border: 'rgba(59,130,246,0.58)', onFill: '#030612', pA: 'rgba(96,165,250,0.62)', pB: 'rgba(59,130,246,0.45)' },
+                { name: 'Emerald Matrix', primary: '#10b981', secondary: '#6ee7b7', glow: 'rgba(16,185,129,0.40)', soft: 'rgba(16,185,129,0.13)', border: 'rgba(16,185,129,0.56)', onFill: '#020b07', pA: 'rgba(52,211,153,0.60)', pB: 'rgba(16,185,129,0.44)' },
+                { name: 'Solar Rose', primary: '#ec4899', secondary: '#f9a8d4', glow: 'rgba(236,72,153,0.42)', soft: 'rgba(236,72,153,0.14)', border: 'rgba(236,72,153,0.58)', onFill: '#0c0308', pA: 'rgba(244,114,182,0.62)', pB: 'rgba(219,39,119,0.44)' },
+                { name: 'Amber Void', primary: '#f97316', secondary: '#fdba74', glow: 'rgba(249,115,22,0.42)', soft: 'rgba(249,115,22,0.14)', border: 'rgba(249,115,22,0.58)', onFill: '#0b0502', pA: 'rgba(251,146,60,0.62)', pB: 'rgba(234,88,12,0.44)' },
+                { name: 'Plasma Lime', primary: '#a3e635', secondary: '#d9f99d', glow: 'rgba(163,230,53,0.40)', soft: 'rgba(163,230,53,0.13)', border: 'rgba(163,230,53,0.56)', onFill: '#060a02', pA: 'rgba(190,242,100,0.60)', pB: 'rgba(132,204,22,0.44)' }
+            ];
+            let themeIdx = 0, pA = THEMES[0].pA, pB = THEMES[0].pB;
+
+            function applyTheme(i) {
+                const t = THEMES[i % THEMES.length];
+                const r = document.documentElement.style;
+                r.setProperty('--theme-primary', t.primary);
+                r.setProperty('--theme-secondary', t.secondary);
+                r.setProperty('--theme-glow', t.glow);
+                r.setProperty('--theme-soft', t.soft);
+                r.setProperty('--theme-border', t.border);
+                r.setProperty('--theme-text-on-fill', t.onFill);
+                pA = t.pA; pB = t.pB;
+                const themeLabel = document.getElementById('terminal-theme-label');
+                if (themeLabel) themeLabel.textContent = `THEME // ${t.name.toUpperCase()}`;
+            }
+
+            function safeUrl(raw) {
+                if (!raw) return null;
+                try {
+                    const u = new URL(raw.trim());
+                    return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : null;
+                } catch { return null; }
+            }
+
+            function normalizeAssetPath(raw, fallback) {
+                if (!raw || typeof raw !== 'string') return fallback || '';
+                const clean = raw.trim().replace(/\\/g, '/').replace(/^\/+/, '');
+                if (!clean || /^[a-zA-Z]:\//.test(clean)) return fallback || '';
+                return clean;
+            }
+
+            let termTimer = null;
+            function runTerminal(title, lines, done) {
+                const overlay = document.getElementById('hack-terminal-overlay');
+                const body = document.getElementById('terminal-log-body');
+                const bar = document.getElementById('terminal-progress-bar');
+                const pct = document.getElementById('terminal-progress-label');
+                document.getElementById('terminal-header-cmd').textContent = title;
+                body.replaceChildren();
+                if (bar) bar.style.width = '0%';
+                if (pct) pct.textContent = '0%';
+                overlay.classList.remove('hidden'); overlay.classList.add('flex');
+                if (termTimer) clearInterval(termTimer);
+
+                const expandedLines = [
+                    '[BOOT] Initializing ARISE Kernel v4.9...',
+                    ...lines,
+                    '[OK] Cryptographic checksum verified.',
+                    '[READY] Handing control to vault module...'
+                ];
+                let i = 0;
+                termTimer = setInterval(() => {
+                    if (i < expandedLines.length) {
+                        const p = document.createElement('p');
+                        p.textContent = expandedLines[i];
+                        body.appendChild(p);
+                        i++;
+                        const progress = Math.round((i / expandedLines.length) * 100);
+                        if (bar) bar.style.width = `${progress}%`;
+                        if (pct) pct.textContent = `${progress}%`;
+                    } else {
+                        clearInterval(termTimer);
+                        setTimeout(() => { overlay.classList.add('hidden'); overlay.classList.remove('flex'); if (done) done(); }, 380);
+                    }
+                }, 130);
+            }
+
+            function switchTab(tab) {
+                ['movies', 'series', 'apk'].forEach((k) => {
+                    document.getElementById(`page-${k}`).classList.toggle('hidden', k !== tab);
+                    document.getElementById(`tab-${k}`).classList.toggle('theme-tab-active', k === tab);
+                    const st = document.getElementById(`status-${k}`);
+                    st.textContent = k === tab ? '[ACTIVE]' : '[STANDBY]';
+                    st.className = k === tab ? 'text-[10px] font-bold theme-text' : 'text-[10px] font-bold text-slate-400';
+                });
+                const meta = {
+                    movies: ['fa-solid fa-film theme-text-secondary', 'MOVIES ERA', '4 NODES'],
+                    series: ['fa-solid fa-tv theme-text-secondary', 'COMPLETE SEASONS & EPISODES', '4 NODES'],
+                    apk: ['fa-brands fa-android theme-text-secondary', 'VERIFIED & SAFE APK PACKAGES', '4 PACKAGES']
+                }[tab];
+                document.getElementById('tagline-icon').className = meta[0];
+                document.getElementById('tagline-text').textContent = meta[1];
+                document.getElementById('section-count-badge').textContent = meta[2];
+            }
+
+            function openEpisodes(card) {
+                const title = card.dataset.title || 'Series';
+                const badge = card.dataset.badge || '[SER]';
+                const genre = card.dataset.genre || 'Unknown';
+                const quality = card.dataset.quality || 'Unknown';
+                const poster = normalizeAssetPath(card.dataset.poster, 'https://placehold.co/640x360/0b0718/a78bfa?text=SERIES');
+                let episodes = [];
+                try { episodes = JSON.parse(card.dataset.episodes || '[]'); } catch { episodes = []; }
+
+                runTerminal('root@arise-os:~# mount_episodes', [`$ open "${title}"`, `[OK] ${episodes.length} episodes ready.`], () => {
+                    document.getElementById('episodes-page-header-title').textContent = `${badge} // ${title}`;
+                    const banner = document.getElementById('episodes-series-banner');
+                    banner.replaceChildren();
+
+                    const wrap = document.createElement('div');
+                    wrap.className = 'p-5 sm:p-6 flex flex-col md:flex-row gap-5 items-center';
+
+                    const bImg = document.createElement('img');
+                    bImg.src = poster;
+                    bImg.alt = title;
+                    bImg.className = 'w-full md:w-72 aspect-video object-cover rounded-xl border border-slate-700';
+                    bImg.addEventListener('error', () => {
+                        bImg.src = 'https://placehold.co/640x360/0b0718/a78bfa?text=SERIES';
+                    }, { once: true });
+
+                    const metaBox = document.createElement('div');
+                    metaBox.className = 'space-y-1.5 text-center md:text-left';
+
+                    const h2 = document.createElement('h2');
+                    h2.className = 'font-arise text-2xl font-black text-white';
+                    h2.textContent = title;
+
+                    const pMeta = document.createElement('p');
+                    pMeta.className = 'text-xs sm:text-sm text-slate-300';
+                    pMeta.textContent = `GENRE: ${genre}  |  QUALITY: ${quality}  |  EPISODES: ${episodes.length}`;
+
+                    metaBox.appendChild(h2);
+                    metaBox.appendChild(pMeta);
+                    wrap.appendChild(bImg);
+                    wrap.appendChild(metaBox);
+                    banner.appendChild(wrap);
+
+                    const list = document.getElementById('episodes-list-container');
+                    list.replaceChildren();
+                    episodes.forEach((ep, idx) => {
+                        const a = document.createElement('a');
+                        const valid = safeUrl(ep.url);
+                        a.href = valid || '#';
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                        a.className = 'theme-card border rounded-2xl p-4 flex items-center justify-between gap-3';
+
+                        const left = document.createElement('span');
+                        left.className = 'font-bold text-white flex items-center gap-2';
+                        const code = document.createElement('span');
+                        code.className = 'theme-badge px-2 py-1 rounded text-xs';
+                        code.textContent = `E${String(idx + 1).padStart(2, '0')}`;
+                        const epTitle = document.createElement('span');
+                        epTitle.textContent = ep.title || `Episode ${idx + 1}`;
+                        left.appendChild(code);
+                        left.appendChild(epTitle);
+
+                        const pill = document.createElement('span');
+                        pill.className = 'theme-badge px-3 py-1.5 rounded-xl border text-xs font-extrabold';
+                        pill.textContent = 'DOWNLOAD';
+
+                        a.appendChild(left);
+                        a.appendChild(pill);
+
+                        a.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            if (!valid) { runTerminal('root@arise-os:~# fetch', ['[NOTICE] Episode URL "#" है। JSON में https:// लिंक डालें।']); return; }
+                            window.open(valid, '_blank', 'noopener,noreferrer');
+                        });
+                        list.appendChild(a);
+                    });
+
+                    document.getElementById('public-portal-container').classList.add('hidden');
+                    const epPage = document.getElementById('series-episodes-page');
+                    epPage.classList.remove('hidden'); epPage.classList.add('flex');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            function initImages() {
+                document.querySelectorAll('img.vault-poster').forEach((img) => {
+                    const fb = img.dataset.fallback || 'https://placehold.co/640x360/050914/fbbf24?text=POSTER';
+                    img.src = normalizeAssetPath(img.getAttribute('src'), fb);
+                    img.addEventListener('error', () => {
+                        if (img.src !== fb) img.src = fb;
+                    }, { once: true });
+                });
+                document.querySelectorAll('img.vault-logo').forEach((img) => {
+                    img.src = normalizeAssetPath(img.getAttribute('src'), '');
+                    img.addEventListener('error', () => {
+                        const box = img.parentElement;
+                        if (box) {
+                            const icon = document.createElement('i');
+                            icon.className = 'fa-brands fa-android text-4xl theme-text';
+                            box.replaceChildren(icon);
+                        }
+                    }, { once: true });
+                });
+            }
+
+            let dragonAnimating = false;
+            function playGoldenDragonIntro() {
+                if (dragonAnimating) return;
+                dragonAnimating = true;
+
+                const canvas = document.getElementById('dragon-canvas');
+                const titleEl = document.getElementById('arise-hero-title');
+                const ctx = canvas ? canvas.getContext('2d') : null;
+                if (!canvas || !titleEl || !ctx) { dragonAnimating = false; return; }
+
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = rect.width || window.innerWidth;
+                canvas.height = rect.height || 260;
+
+                titleEl.style.opacity = '0.08';
+                titleEl.style.transform = 'scale(0.92)';
+
+                const startTime = performance.now();
+                const duration = 4200;
+                const flames = [];
+                const sparks = [];
+
+                function drawMajesticGoldenDragon(x, y, t, scale, isBreathing) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.scale(scale, scale);
+
+                    const flap = Math.sin(t * 0.015);
+                    const wingTipY = -92 + flap * 44;
+                    const wingMidY = -52 + flap * 24;
+
+                    ctx.save();
+                    ctx.globalAlpha = 0.45;
+                    const backWingGrad = ctx.createLinearGradient(-30, -80, -110, 10);
+                    backWingGrad.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
+                    backWingGrad.addColorStop(0.6, 'rgba(217, 119, 6, 0.55)');
+                    backWingGrad.addColorStop(1, 'rgba(120, 53, 15, 0.15)');
+                    ctx.fillStyle = backWingGrad;
+                    ctx.beginPath();
+                    ctx.moveTo(-18, -8);
+                    ctx.quadraticCurveTo(-65, wingMidY - 14, -125, wingTipY - 8);
+                    ctx.quadraticCurveTo(-98, wingMidY + 22, -75, 10);
+                    ctx.quadraticCurveTo(-45, 0, -18, -8);
+                    ctx.fill();
+                    ctx.restore();
+
+                    const segments = 20;
+                    for (let i = segments; i >= 0; i--) {
+                        const segX = -i * 10.5;
+                        const segY = Math.sin(t * 0.012 - i * 0.36) * (6 + i * 0.45);
+                        const r = Math.max(2.2, 13 - i * 0.56);
+
+                        ctx.fillStyle = i % 2 === 0 ? 'rgba(253, 224, 71, 0.92)' : 'rgba(245, 158, 11, 0.88)';
+                        ctx.shadowColor = '#fbbf24';
+                        ctx.shadowBlur = i < 6 ? 20 : 10;
+
+                        ctx.beginPath();
+                        ctx.ellipse(segX, segY, r * 1.15, r * 0.88, 0, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        if (i > 0 && i < segments - 1) {
+                            ctx.fillStyle = 'rgba(255, 251, 235, 0.92)';
+                            ctx.beginPath();
+                            ctx.moveTo(segX - 3, segY - r * 0.8);
+                            ctx.lineTo(segX - 6, segY - r * 1.55);
+                            ctx.lineTo(segX + 3, segY - r * 0.85);
+                            ctx.closePath();
+                            ctx.fill();
+                        }
+
+                        if (i === segments) {
+                            ctx.fillStyle = '#fde047';
+                            ctx.beginPath();
+                            ctx.moveTo(segX, segY);
+                            ctx.lineTo(segX - 18, segY - 8);
+                            ctx.lineTo(segX - 12, segY);
+                            ctx.lineTo(segX - 18, segY + 8);
+                            ctx.closePath();
+                            ctx.fill();
+                        }
+                    }
+
+                    ctx.save();
+                    ctx.shadowColor = '#f59e0b';
+                    ctx.shadowBlur = 18;
+                    const frontWingGrad = ctx.createLinearGradient(-15, -95, -135, 20);
+                    frontWingGrad.addColorStop(0, 'rgba(254, 249, 195, 0.92)');
+                    frontWingGrad.addColorStop(0.45, 'rgba(251, 191, 36, 0.72)');
+                    frontWingGrad.addColorStop(1, 'rgba(180, 83, 9, 0.18)');
+                    ctx.fillStyle = frontWingGrad;
+                    ctx.beginPath();
+                    ctx.moveTo(-12, -4);
+                    ctx.quadraticCurveTo(-58, wingMidY, -138, wingTipY);
+                    ctx.quadraticCurveTo(-115, wingTipY + 34, -95, wingMidY + 34);
+                    ctx.quadraticCurveTo(-78, wingMidY + 52, -62, 16);
+                    ctx.quadraticCurveTo(-38, 12, -12, -4);
+                    ctx.fill();
+
+                    ctx.strokeStyle = 'rgba(255, 251, 235, 0.92)';
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath();
+                    ctx.moveTo(-12, -4);
+                    ctx.quadraticCurveTo(-58, wingMidY, -138, wingTipY);
+                    ctx.moveTo(-45, wingMidY * 0.55);
+                    ctx.lineTo(-95, wingMidY + 34);
+                    ctx.moveTo(-32, wingMidY * 0.35);
+                    ctx.lineTo(-62, 16);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    ctx.save();
+                    ctx.shadowColor = '#fde047';
+                    ctx.shadowBlur = 22;
+                    ctx.strokeStyle = '#fef9c3';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(4, -10);
+                    ctx.quadraticCurveTo(-12, -26, -30, -28);
+                    ctx.moveTo(10, -8);
+                    ctx.quadraticCurveTo(-4, -22, -20, -20);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#fef08a';
+                    ctx.beginPath();
+                    ctx.moveTo(-6, -10);
+                    ctx.lineTo(14, -13);
+                    ctx.lineTo(36, -5);
+                    ctx.lineTo(32, 2);
+                    ctx.lineTo(6, 4);
+                    ctx.lineTo(-8, -2);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.save();
+                    ctx.translate(6, 3);
+                    ctx.rotate(isBreathing ? 0.32 : 0.08);
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(25, 2);
+                    ctx.lineTo(20, 8);
+                    ctx.lineTo(-4, 6);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.shadowColor = '#ffffff';
+                    ctx.shadowBlur = 12;
+                    ctx.beginPath();
+                    ctx.ellipse(16, -5, 3.2, 2.0, -0.2, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+
+                    ctx.restore();
+                }
+
+                function renderDragonFrame(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    const w = canvas.width;
+                    const h = canvas.height;
+
+                    if (progress > 0.06 && progress < 0.92) {
+                        const flight = (progress - 0.06) / 0.86;
+                        const dragonX = -95 + flight * (w + 220);
+                        const dragonY = h * 0.44 + Math.sin(flight * Math.PI * 2.2) * 20;
+                        const scale = w < 640 ? 0.72 : 1.08;
+                        const isBreathing = flight > 0.16 && flight < 0.78;
+
+                        if (isBreathing) {
+                            for (let k = 0; k < 16; k++) {
+                                const spread = (Math.random() - 0.5) * 0.62;
+                                const speed = Math.random() * 7 + 4;
+                                flames.push({
+                                    x: dragonX + 34 * scale, y: dragonY + 2 * scale,
+                                    vx: Math.cos(spread) * speed, vy: Math.sin(spread) * speed + (Math.random() - 0.5) * 1.4,
+                                    size: Math.random() * 19 + 8, life: 1.0
+                                });
+                            }
+                            for (let s = 0; s < 5; s++) {
+                                sparks.push({
+                                    x: dragonX + 32 * scale, y: dragonY + (Math.random() - 0.5) * 10,
+                                    vx: Math.random() * 9 + 4, vy: (Math.random() - 0.5) * 4,
+                                    size: Math.random() * 2.5 + 1.2, life: 1.0
+                                });
+                            }
+                        }
+
+                        if (flight >= 0.45 && titleEl.style.opacity !== '1') {
+                            titleEl.style.opacity = '1';
+                            titleEl.style.transform = 'scale(1)';
+                        }
+
+                        drawMajesticGoldenDragon(dragonX, dragonY, elapsed, scale, isBreathing);
+                    }
+
+                    for (let i = flames.length - 1; i >= 0; i--) {
+                        const f = flames[i];
+                        f.x += f.vx; f.y += f.vy; f.size *= 0.962; f.life -= 0.028;
+                        if (f.life <= 0) { flames.splice(i, 1); continue; }
+                        ctx.save();
+                        ctx.globalCompositeOperation = 'lighter';
+                        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.size);
+                        grad.addColorStop(0, `rgba(255, 255, 240, ${f.life * 0.95})`);
+                        grad.addColorStop(0.35, `rgba(251, 191, 36, ${f.life * 0.85})`);
+                        grad.addColorStop(0.75, `rgba(234, 88, 12, ${f.life * 0.5})`);
+                        grad.addColorStop(1, 'rgba(234, 88, 12, 0)');
+                        ctx.fillStyle = grad;
+                        ctx.beginPath(); ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2); ctx.fill();
+                        ctx.restore();
+                    }
+
+                    for (let i = sparks.length - 1; i >= 0; i--) {
+                        const sp = sparks[i];
+                        sp.x += sp.vx; sp.y += sp.vy; sp.life -= 0.035;
+                        if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+                        ctx.save();
+                        ctx.globalCompositeOperation = 'lighter';
+                        ctx.fillStyle = `rgba(254, 249, 195, ${sp.life})`;
+                        ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2); ctx.fill();
+                        ctx.restore();
+                    }
+
+                    if (progress < 1 || flames.length > 0 || sparks.length > 0) {
+                        requestAnimationFrame(renderDragonFrame);
+                    } else {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        titleEl.style.opacity = '1';
+                        titleEl.style.transform = 'scale(1)';
+                        dragonAnimating = false;
+                    }
+                }
+
+                requestAnimationFrame(renderDragonFrame);
+            }
+
+            function initParticles() {
+                const c = document.getElementById('shadow-canvas');
+                const ctx = c.getContext('2d');
+                let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
+                window.addEventListener('resize', () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
+                const pts = Array.from({ length: 65 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.4 + 0.8, vy: -(Math.random() * 1.1 + 0.35), main: Math.random() > 0.35 }));
+                (function loop() {
+                    ctx.clearRect(0, 0, w, h);
+                    pts.forEach((pt) => {
+                        pt.y += pt.vy; if (pt.y < -10) { pt.y = h + 10; pt.x = Math.random() * w; }
+                        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+                        ctx.fillStyle = pt.main ? pA : pB; ctx.fill();
+                    });
+                    requestAnimationFrame(loop);
+                })();
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                applyTheme(0);
+                setInterval(() => applyTheme(++themeIdx), 5500);
+                initImages();
+                switchTab('movies');
+
+                document.querySelectorAll('.nav-tab-btn').forEach((b) => b.addEventListener('click', () => {
+                    runTerminal(`root@arise-os:~# ${b.dataset.cmd}`, [`$ mount /dev/${b.dataset.tab}`], () => switchTab(b.dataset.tab));
+                }));
+
+                document.querySelectorAll('a.vault-download').forEach((a) => a.addEventListener('click', (e) => {
+                    const valid = safeUrl(a.href);
+                    if (!valid) { e.preventDefault(); runTerminal('root@arise-os:~# fetch', ['[NOTICE] href="#" है। सही https:// लिंक डालें।']); }
+                }));
+
+                document.querySelectorAll('.series-open-btn').forEach((btn) => btn.addEventListener('click', () => openEpisodes(btn.closest('article'))));
+                document.getElementById('back-to-series-btn').addEventListener('click', () => {
+                    const epPage = document.getElementById('series-episodes-page');
+                    epPage.classList.add('hidden'); epPage.classList.remove('flex');
+                    document.getElementById('public-portal-container').classList.remove('hidden');
+                    switchTab('series');
+                });
+
+                document.getElementById('replay-dragon-btn').addEventListener('click', playGoldenDragonIntro);
+                const clock = document.getElementById('live-clock');
+                const tick = () => { clock.textContent = new Date().toUTCString().replace('GMT', 'UTC'); };
+                tick(); setInterval(tick, 1000);
+
+                window.addEventListener('mousemove', (e) => {
+                    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+                    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+                    document.getElementById('shadow-knight-parallax').style.transform = `translate3d(${nx * -14}px, ${ny * -10}px, 0)`;
+                }, { passive: true });
+
+                initParticles();
+                playGoldenDragonIntro();
+            });
+        })();
+    </script>
+</body>
+</html>
